@@ -197,11 +197,13 @@ function initCompassStory() {
   }
 
   let storyTrigger = null;
+  let manualLockUntil = 0;
 
   tlBtns.forEach((btn, i) => {
     btn.addEventListener('click', () => {
+      manualLockUntil = Date.now() + 900;
       setChapter(i);
-      if (storyTrigger) {
+      if (storyTrigger && window.innerWidth > 900) {
         const ratio = STORY_CHAPTERS.length > 1 ? i / (STORY_CHAPTERS.length - 1) : 0;
         const targetY = storyTrigger.start + ratio * (storyTrigger.end - storyTrigger.start);
         window.scrollTo({ top: targetY, behavior: 'smooth' });
@@ -209,7 +211,7 @@ function initCompassStory() {
     });
   });
 
-  // Scroll-scrubbed rotation + chapter sync via GSAP ScrollTrigger (pin on desktop only so mobile never shows blank spacer)
+  // Scroll-scrubbed rotation + chapter sync via GSAP ScrollTrigger (desktop scrubs chapters; mobile keeps tapped chapter clean)
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const storySection = document.querySelector('[data-scene="story"]');
@@ -222,9 +224,14 @@ function initCompassStory() {
         pin: isDesktop,
         scrub: 0.8,
         onUpdate: (self) => {
-          const idx = Math.min(STORY_CHAPTERS.length - 1, Math.floor(self.progress * STORY_CHAPTERS.length));
-          setChapter(idx);
-          gsap.set(dial, { rotation: self.progress * 288 });
+          if (Date.now() < manualLockUntil) return;
+          if (isDesktop) {
+            const idx = Math.min(STORY_CHAPTERS.length - 1, Math.floor(self.progress * STORY_CHAPTERS.length));
+            setChapter(idx);
+            gsap.set(dial, { rotation: self.progress * 288 });
+          } else {
+            gsap.set(dial, { rotation: self.progress * 180 });
+          }
         }
       });
     }

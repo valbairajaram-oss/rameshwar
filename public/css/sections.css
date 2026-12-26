@@ -829,9 +829,18 @@
   .stats-grid,
   .pillars-grid,
   .team-pills,
-  .footer-grid,
   .social-mosaic {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+
+  .footer-grid .footer-col:first-child,
+  .footer-grid .footer-col:last-child {
+    grid-column: 1 / -1;
   }
 
   .story-scene {
