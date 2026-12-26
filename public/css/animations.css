@@ -261,11 +261,12 @@
   box-shadow: 0 10px 30px rgba(200, 160, 75, 0.35);
 }
 
-/* Floating WhatsApp Icon Button (All Pages - Upper Right) */
+/* Floating WhatsApp Icon Button (All Pages - Bottom Right) */
 .wa-float {
   position: fixed;
-  top: 108px;
-  right: 24px;
+  top: auto;
+  bottom: 22px;
+  right: 20px;
   z-index: 850;
   width: 52px;
   height: 52px;
