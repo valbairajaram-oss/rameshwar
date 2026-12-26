@@ -60,7 +60,7 @@
                   <div class="stat-card" style="padding:14px 20px"><div style="font-size:0.8rem;color:var(--gold)">સાઇઝ / માપ</div><strong>${p.area_label || 'વિવિધ માપ'}</strong></div>
                 </div>
                 <div style="margin-top:20px">
-                  <a href="https://wa.me/919099214443?text=${encodeURIComponent('નમસ્તે, મને ' + p.title + ' પ્રોજેક્ટ વિશે માહિતી જોઈએ છે.')}" target="_blank" rel="noopener" class="btn-pill" style="background:#1fa855;color:#fff;border-color:#1fa855">${WA_ICON} WhatsApp પર માહિતી મેળવો</a>
+                  <a href="https://wa.me/919099214443?text=${encodeURIComponent(window.RKUI ? '' : '')}" id="proj-wa-btn" target="_blank" rel="noopener" class="btn-pill" style="background:#1fa855;color:#fff;border-color:#1fa855">${WA_ICON} WhatsApp પર માહિતી મેળવો</a>
                 </div>
               </div>
               <div style="background:#0f0f11;border-radius:20px;padding:10px;border:1px solid rgba(212,168,83,0.3)">
@@ -101,6 +101,12 @@
             </div>
           </section>
         `;
+        // Set rich WhatsApp message with page link
+        const waBtn = document.getElementById('proj-wa-btn');
+        if (waBtn) {
+          const msg = `🙏 *નમસ્તે શ્રી રામેશ્વર કૃપા (Since 1995 • જામનગર)*\n────────────────────\n📌 *વિગત:* પ્રોજેક્ટ પૂછપરછ\n🏗️ *પ્રોજેક્ટ:* ${p.title}\n📍 *લોકેશન:* ${p.location}\n────────────────────\n🌐 *વેબસાઇટ લિંક:* ${window.location.href}`;
+          waBtn.href = `https://wa.me/919099214443?text=${encodeURIComponent(msg)}`;
+        }
         // Re-bind form
         const form = root.querySelector('[data-inquiry-form]');
         if (form) {
@@ -113,7 +119,7 @@
             msgEl.textContent = (d.message || d.error) + (r.ok ? ' (WhatsApp ખુલી રહ્યું છે...)' : '');
             msgEl.style.color = r.ok ? 'green' : 'crimson';
             if (r.ok) {
-              const waText = `નમસ્તે શ્રી રામેશ્વર કૃપા,\n*પ્રોજેક્ટ:* ${p.title}\n*નામ:* ${payload.name}\n*ફોન:* ${payload.phone}\n*સંદેશ:* ${payload.message || '-'}`;
+              const waText = `🙏 *નમસ્તે શ્રી રામેશ્વર કૃપા (Since 1995 • જામનગર)*\n────────────────────\n📌 *વિગત:* પ્રોજેક્ટ બુકિંગ\n🏗️ *પ્રોજેક્ટ:* ${p.title}\n👤 *નામ:* ${payload.name}\n📞 *મોબાઇલ:* ${payload.phone}\n💬 *સંદેશ:* ${payload.message || '-'}\n────────────────────\n🌐 *વેબસાઇટ લિંક:* ${window.location.href}`;
               window.open(`https://wa.me/919099214443?text=${encodeURIComponent(waText)}`, '_blank');
               form.reset();
             }

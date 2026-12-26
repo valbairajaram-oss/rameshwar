@@ -7,6 +7,12 @@
     link.href = '/assets/brand/rameshwar-logo.png';
     document.head.appendChild(link);
   }
+  if (!document.querySelector('meta[property="og:image"]')) {
+    const ogImg = document.createElement('meta');
+    ogImg.setAttribute('property', 'og:image');
+    ogImg.content = `${window.location.origin}/assets/brand/rameshwar-logo.png`;
+    document.head.appendChild(ogImg);
+  }
 
   const headerHTML = `
     <div class="grain-overlay" aria-hidden="true"></div>

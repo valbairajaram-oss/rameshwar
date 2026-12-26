@@ -60,7 +60,25 @@ function renderProjectCard(p) {
 
 const WA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.08-1.33a10 10 0 0 0 4.95 1.31h.01c5.52 0 10-4.5 10-10.02C22.04 6.5 17.56 2 12.03 2zm5.82 14.23c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .43-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.75-.17 1.45z"/></svg>';
 
+function buildWhatsAppMsg({ title, name, phone, subject, message, url }) {
+  const siteUrl = url || window.location.href;
+  const lines = [
+    '🙏 *નમસ્તે શ્રી રામેશ્વર કૃપા (Since 1995 • જામનગર)*',
+    '────────────────────'
+  ];
+  if (title) lines.push(`📌 *વિગત:* ${title}`);
+  if (name) lines.push(`👤 *નામ:* ${name}`);
+  if (phone) lines.push(`📞 *મોબાઇલ:* ${phone}`);
+  if (subject) lines.push(`🏗️ *પ્રોજેક્ટ / પ્રોડક્ટ:* ${subject}`);
+  if (message) lines.push(`💬 *સંદેશ:* ${message}`);
+  lines.push('────────────────────');
+  lines.push(`🌐 *વેબસાઇટ લિંક:* ${siteUrl}`);
+  return lines.join('\n');
+}
+
 function renderProductCard(pr) {
+  const prodUrl = `${window.location.origin}/products/${pr.id}`;
+  const waMsg = buildWhatsAppMsg({ title: 'સ્ટોન / મારબલ પૂછપરછ', subject: pr.name, message: 'મને આ પ્રોડક્ટનો ભાવ અને સેમ્પલ માહિતી જોઈએ છે.', url: prodUrl });
   return `
     <article class="project-card" data-category="${pr.category}" data-cursor-view>
       <a href="/products/${pr.id}" style="display:flex;flex-direction:column;flex:1">
@@ -77,7 +95,7 @@ function renderProductCard(pr) {
       </a>
       <div class="project-card__foot" style="padding:12px 22px 18px">
         <a href="/products/${pr.id}" style="color:var(--gold)">વિગત જુઓ →</a>
-        <a href="https://wa.me/918780756946?text=${encodeURIComponent('નમસ્તે, મને ' + pr.name + ' વિશે ભાવ અને માહિતી જોઈએ છે.')}" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;display:inline-flex;align-items:center;gap:5px">${WA_SVG} WhatsApp</a>
+        <a href="https://wa.me/918780756946?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;display:inline-flex;align-items:center;gap:5px">${WA_SVG} WhatsApp</a>
       </div>
     </article>
   `;
@@ -167,7 +185,8 @@ function injectFloatingWhatsApp() {
   if (document.querySelector('.wa-float')) return;
   const a = document.createElement('a');
   a.className = 'wa-float';
-  a.href = 'https://wa.me/919099214443?text=' + encodeURIComponent('નમસ્તે શ્રી રામેશ્વર કૃપા, મને પ્રોજેક્ટ / પ્રોડક્ટ વિશે માહિતી જોઈએ છે.');
+  const waMsg = buildWhatsAppMsg({ title: 'સાઇટ વિઝિટ / પ્રોપર્ટી પૂછપરછ', message: 'મને તમારા પ્રોજેક્ટ્સ અને કોટા સ્ટોન/મારબલ વિશે માહિતી જોઈએ છે.' });
+  a.href = 'https://wa.me/919099214443?text=' + encodeURIComponent(waMsg);
   a.target = '_blank';
   a.rel = 'noopener';
   a.title = 'WhatsApp કરો';
@@ -190,16 +209,15 @@ function initQuickInquiryForms() {
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-
-    if (data.settings) {
-      const compassImg = document.querySelector('[data-compass-img]');
-      const heroBg = document.querySelector('[data-hero-bg]');
-      if (compassImg && data.settings.compass_image) compassImg.src = data.settings.compass_image;
-      if (heroBg && data.settings.hero_image) heroBg.src = data.settings.hero_image;
-    }
         if (res.ok) {
           if (msgEl) { msgEl.textContent = data.message + ' (WhatsApp ખુલી રહ્યું છે...)'; msgEl.style.color = '#198754'; }
-          const waText = `નમસ્તે શ્રી રામેશ્વર કૃપા,\n*વિષય:* ${payload.type || 'પૂછપરછ'}\n*નામ:* ${payload.name}\n*ફોન:* ${payload.phone}\n*પ્રોજેક્ટ/પ્રોડક્ટ:* ${payload.project_or_subject || '-'}\n*સંદેશ:* ${payload.message || '-'}`;
+          const waText = buildWhatsAppMsg({
+            title: payload.type || 'વેબસાઇટ પૂછપરછ',
+            name: payload.name,
+            phone: payload.phone,
+            subject: payload.project_or_subject,
+            message: payload.message
+          });
           window.open(`https://wa.me/919099214443?text=${encodeURIComponent(waText)}`, '_blank');
           form.reset();
         } else {
