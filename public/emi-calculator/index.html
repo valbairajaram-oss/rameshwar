@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBI સ્ટાઇલ હોમ લોન EMI કેલ્ક્યુલેટર — શ્રી રામેશ્વર કૃપા</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <style>
+    .emi-box { background:#fff; padding:28px; border-radius:18px; box-shadow:0 12px 34px rgba(0,0,0,0.08); display:grid; gap:20px; }
+    .emi-row-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+    .emi-num-input { width:140px; padding:7px 10px; border:1px solid #d0c8bc; border-radius:8px; font-weight:700; color:var(--maroon); text-align:right; font-size:0.98rem; }
+    .tenure-tabs { display:inline-flex; border:1px solid var(--maroon); border-radius:999px; overflow:hidden; }
+    .tenure-tabs button { padding:4px 12px; border:none; background:transparent; color:var(--maroon); font-weight:600; cursor:pointer; font-size:0.82rem; }
+    .tenure-tabs button.is-active { background:var(--maroon); color:#fff; }
+    .donut-wrap { display:flex; align-items:center; gap:22px; margin:18px 0; flex-wrap:wrap; }
+    .donut { width:124px; height:124px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .donut::after { content:''; width:76px; height:76px; border-radius:50%; background:var(--bg-dark); }
+    .sch-table-wrap { margin-top:42px; background:#fff; border-radius:18px; padding:24px; box-shadow:0 12px 34px rgba(0,0,0,0.06); overflow-x:auto; }
+    .sch-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .sch-table th, .sch-table td { padding:11px 14px; border-bottom:1px solid #eee; text-align:right; }
+    .sch-table th:first-child, .sch-table td:first-child { text-align:left; }
+    .sch-table th { background:#f6f2eb; color:var(--maroon); font-weight:700; }
+  </style>
+</head>
+<body>
+  <section class="sec-pad on-dark" style="padding-top:130px;padding-bottom:48px">
+    <div class="container">
+      <span class="eyebrow">ફાઇનાન્સ પ્લાનિંગ • SBI સ્ટાઇલ</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);margin-top:12px">હોમ લોન EMI કેલ્ક્યુલેટર</h1>
+      <p style="color:var(--ink-light-muted);margin-top:8px">વર્ષ અથવા મહિના પ્રમાણે માસિક હપ્તો (EMI), કુલ વ્યાજ અને સંપૂર્ણ હપ્તાની વિગત જાણો.</p>
+    </div>
+  </section>
+
+  <section class="sec-pad ab-paper">
+    <div class="container">
+      <div class="about-grid" style="align-items:start">
+        <div class="emi-box">
+          <div>
+            <div class="emi-row-head">
+              <strong>લોન રકમ (₹)</strong>
+              <input id="n-amt" class="emi-num-input" type="number" min="100000" max="50000000" step="50000" value="2500000">
+            </div>
+            <input id="i-amt" type="range" min="100000" max="30000000" step="50000" value="2500000" style="width:100%">
+          </div>
+
+          <div>
+            <div class="emi-row-head">
+              <strong>વ્યાજ દર (% વાર્ષિક)</strong>
+              <input id="n-rate" class="emi-num-input" type="number" min="5" max="18" step="0.05" value="8.5">
+            </div>
+            <input id="i-rate" type="range" min="5" max="16" step="0.05" value="8.5" style="width:100%">
+          </div>
+
+          <div>
+            <div class="emi-row-head">
+              <strong>સમયગાળો (Tenure)</strong>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="tenure-tabs">
+                  <button type="button" id="btn-yr" class="is-active" onclick="setTenureMode('yr')">વર્ષ</button>
+                  <button type="button" id="btn-mo" onclick="setTenureMode('mo')">મહિના</button>
+                </div>
+                <input id="n-ten" class="emi-num-input" style="width:90px" type="number" min="1" max="360" value="20">
+              </div>
+            </div>
+            <input id="i-ten" type="range" min="1" max="30" step="1" value="20" style="width:100%">
+          </div>
+        </div>
+
+        <div class="stat-card" style="background:var(--bg-dark);color:#fff;padding:34px">
+          <div style="color:var(--gold);font-size:0.9rem">માસિક હપ્તો (Monthly EMI)</div>
+          <div id="r-emi" class="stat-num" style="margin:8px 0 12px">₹ 21,696</div>
+          <div class="donut-wrap">
+            <div id="emi-donut" class="donut"></div>
+            <div style="display:grid;gap:8px;font-size:0.94rem">
+              <div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold-bright);margin-right:8px"></span>મૂળ લોન: <strong id="r-prin"></strong></div>
+              <div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--maroon-light);margin-right:8px"></span>કુલ વ્યાજ: <strong id="r-int"></strong></div>
+              <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:8px">કુલ ચૂકવવાપાત્ર: <strong id="r-tot" style="color:var(--gold-bright)"></strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month-by-Month / Year-by-Year Schedule -->
+      <div class="sch-table-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+          <h2 style="font-family:var(--font-display);color:var(--maroon);font-size:1.45rem">માસિક હપ્તાનું સંપૂર્ણ કોષ્ટક (Repayment Schedule)</h2>
+          <div class="tenure-tabs">
+            <button type="button" id="sch-yr" class="is-active" onclick="setSchMode('yr')">વાર્ષિક (Yearly)</button>
+            <button type="button" id="sch-mo" onclick="setSchMode('mo')">માસિક (Monthly)</button>
+          </div>
+        </div>
+        <table class="sch-table">
+          <thead>
+            <tr>
+              <th id="sch-col-1">વર્ષ</th>
+              <th>શરૂઆતની બાકી</th>
+              <th>કુલ હપ્તો (EMI)</th>
+              <th>મૂળ રકમ (Principal)</th>
+              <th>વ્યાજ (Interest)</th>
+              <th>અંતિમ બાકી (Balance)</th>
+            </tr>
+          </thead>
+          <tbody id="sch-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let TENURE_MODE = 'yr';
+    let SCH_MODE = 'yr';
+    const fmt = (n) => '₹ ' + Math.round(n).toLocaleString('en-IN');
+
+    const iAmt = document.getElementById('i-amt'), nAmt = document.getElementById('n-amt');
+    const iRate = document.getElementById('i-rate'), nRate = document.getElementById('n-rate');
+    const iTen = document.getElementById('i-ten'), nTen = document.getElementById('n-ten');
+
+    function setTenureMode(mode) {
+      if (mode === TENURE_MODE) return;
+      TENURE_MODE = mode;
+      document.getElementById('btn-yr').classList.toggle('is-active', mode === 'yr');
+      document.getElementById('btn-mo').classList.toggle('is-active', mode === 'mo');
+      if (mode === 'mo') {
+        const months = Math.min(360, Math.round(Number(nTen.value) * 12));
+        iTen.min = 12; iTen.max = 360; iTen.step = 1;
+        iTen.value = months; nTen.value = months;
+      } else {
+        const yrs = Math.max(1, Math.round(Number(nTen.value) / 12));
+        iTen.min = 1; iTen.max = 30; iTen.step = 1;
+        iTen.value = yrs; nTen.value = yrs;
+      }
+      calc();
+    }
+
+    function setSchMode(mode) {
+      SCH_MODE = mode;
+      document.getElementById('sch-yr').classList.toggle('is-active', mode === 'yr');
+      document.getElementById('sch-mo').classList.toggle('is-active', mode === 'mo');
+      document.getElementById('sch-col-1').textContent = mode === 'yr' ? 'વર્ષ' : 'મહિનો';
+      calc();
+    }
+
+    function calc() {
+      const P = Math.max(10000, Number(nAmt.value) || 0);
+      const rateYr = Math.max(0.1, Number(nRate.value) || 0.1);
+      const r = rateYr / 12 / 100;
+      const n = TENURE_MODE === 'yr' ? Math.max(1, Number(nTen.value) * 12) : Math.max(1, Number(nTen.value));
+
+      const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const tot = emi * n;
+      const totInt = tot - P;
+
+      document.getElementById('r-emi').textContent = fmt(emi);
+      document.getElementById('r-prin').textContent = fmt(P);
+      document.getElementById('r-int').textContent = fmt(totInt);
+      document.getElementById('r-tot').textContent = fmt(tot);
+
+      const pPct = Math.round((P / tot) * 100);
+      document.getElementById('emi-donut').style.background = `conic-gradient(var(--gold-bright) 0% ${pPct}%, var(--maroon-light) ${pPct}% 100%)`;
+
+      // Build Amortization Schedule
+      const tbody = document.getElementById('sch-body');
+      let bal = P;
+      let rows = [];
+
+      if (SCH_MODE === 'mo') {
+        for (let m = 1; m <= n; m++) {
+          const open = bal;
+          const intr = bal * r;
+          const prin = Math.min(bal, emi - intr);
+          bal = Math.max(0, bal - prin);
+          rows.push(`<tr><td>મહિનો ${m}</td><td>${fmt(open)}</td><td>${fmt(emi)}</td><td>${fmt(prin)}</td><td>${fmt(intr)}</td><td>${fmt(bal)}</td></tr>`);
+        }
+      } else {
+        const yrs = Math.ceil(n / 12);
+        for (let y = 1; y <= yrs; y++) {
+          const open = bal;
+          let yEmi = 0, yPrin = 0, yInt = 0;
+          const monthsInYr = Math.min(12, n - (y - 1) * 12);
+          for (let m = 0; m < monthsInYr; m++) {
+            const intr = bal * r;
+            const prin = Math.min(bal, emi - intr);
+            bal = Math.max(0, bal - prin);
+            yEmi += emi; yPrin += prin; yInt += intr;
+          }
+          rows.push(`<tr><td>વર્ષ ${y}</td><td>${fmt(open)}</td><td>${fmt(yEmi)}</td><td>${fmt(yPrin)}</td><td>${fmt(yInt)}</td><td>${fmt(bal)}</td></tr>`);
+        }
+      }
+      tbody.innerHTML = rows.join('');
+    }
+
+    [[iAmt, nAmt], [iRate, nRate], [iTen, nTen]].forEach(([range, num]) => {
+      range.addEventListener('input', () => { num.value = range.value; calc(); });
+      num.addEventListener('input', () => { range.value = num.value; calc(); });
+    });
+
+    calc();
+  </script>
+</body>
+</html>

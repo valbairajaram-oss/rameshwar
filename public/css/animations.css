@@ -1,0 +1,299 @@
+/* Subtle Film Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom Cursor (Desktop) */
+.nb-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.nb-cursor__dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s;
+}
+
+.nb-cursor__ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 83, 0.65);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), background 0.25s, border-color 0.25s;
+}
+
+.nb-cursor__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nb-cursor.is-view .nb-cursor__ring {
+  width: 72px;
+  height: 72px;
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.nb-cursor.is-view .nb-cursor__label {
+  opacity: 1;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .nb-cursor { display: none; }
+}
+
+/* Year Preloader (1995 -> 2026) */
+.nb-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+}
+
+.nb-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nb-loader__since {
+  font-family: var(--font-year);
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.nb-loader__year {
+  font-family: var(--font-year);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 0 40px rgba(212, 168, 83, 0.45);
+  line-height: 1;
+}
+
+.nb-loader__brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink-light-muted);
+}
+
+/* Personalized Name Gate */
+.nb-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(6, 6, 6, 0.96);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+}
+
+.nb-gate.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nb-gate__card {
+  width: min(520px, 100%);
+  text-align: center;
+  padding: 40px 32px;
+  border: 1px solid rgba(212, 168, 83, 0.28);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at top, rgba(212, 168, 83, 0.08), #0c0c0c 70%);
+}
+
+.nb-gate__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--gold-bright);
+  margin: 14px 0 8px;
+}
+
+.nb-gate__sub {
+  color: var(--ink-light-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.gt-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gt-input {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.gt-input:focus {
+  border-color: var(--gold-bright);
+}
+
+.gt-skip {
+  background: none;
+  border: none;
+  color: var(--ink-light-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Scroll Progress Thread */
+.scroll-thread {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 180px;
+  background: rgba(212, 168, 83, 0.18);
+  z-index: 400;
+  border-radius: 2px;
+}
+
+.scroll-thread__bar {
+  width: 100%;
+  height: 0%;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Rotating Gold Compass Dial (Left Side in 1995 Story Section) */
+.cp-compass-wrap {
+  position: relative;
+  width: clamp(260px, 33vw, 440px);
+  height: clamp(260px, 33vw, 440px);
+  margin-left: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cp-dial {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 28px rgba(212, 168, 83, 0.32));
+  will-change: transform;
+}
+
+.cp-needle {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+
+.cp-shiva-center {
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 3;
+  border: 2.5px solid var(--gold-bright);
+  box-shadow: 0 0 28px rgba(200, 160, 75, 0.5);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.sacred-top-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 4px;
+}
+
+.sacred-top-center img {
+  width: 170px;
+  height: 112px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--gold-bright);
+  box-shadow: 0 10px 30px rgba(200, 160, 75, 0.35);
+}
+
+/* Floating WhatsApp Icon Button (All Pages - Upper Right) */
+.wa-float {
+  position: fixed;
+  top: 108px;
+  right: 24px;
+  z-index: 850;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1fa855;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(31, 168, 85, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.wa-float svg {
+  width: 26px;
+  height: 26px;
+}
+
+.wa-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(31, 168, 85, 0.55);
+}
+
+@media (max-width: 900px) {
+  .cp-compass-wrap {
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 16px;
+  }
+  .scroll-thread { display: none; }
+}

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>એડમિન પેનલ (Admin CRUD) — શ્રી રામેશ્વર કૃપા</title>
+  <link rel="icon" type="image/png" href="/assets/brand/rameshwar-logo.png">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <style>
+    body { background: #0b0b0c; color: #f6f2eb; font-family: var(--font-sans); min-height: 100vh; }
+    .admin-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px; }
+    .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(212,168,83,0.25); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    .tab-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(212,168,83,0.35); background: transparent; color: #f6f2eb; cursor: pointer; font-weight: 600; }
+    .tab-btn.is-active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .panel { background: #141416; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--gold); margin-bottom: 6px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #0b0b0c; color: #fff; font-size: 0.92rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+    th { color: var(--gold); font-weight: 600; }
+    .thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; }
+    .btn-sm { padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+    .btn-edit { background: #2b4c7e; color: #fff; }
+    .btn-del { background: #8f1d2c; color: #fff; }
+    .login-box { max-width: 420px; margin: 10vh auto; padding: 32px; background: #141416; border: 1px solid rgba(212,168,83,0.3); border-radius: 18px; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-box">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <img src="/assets/brand/rameshwar-logo.png" alt="શ્રી રામેશ્વર કૃપા" style="height:54px;background:#fff;padding:2px;border-radius:10px;border:1.5px solid var(--gold)">
+      <div style="line-height:1.15">
+        <strong style="font-family:var(--font-display);font-size:1.15rem;color:var(--gold-bright)">શ્રી રામેશ્વર કૃપા</strong><br>
+        <span style="font-family:var(--font-year);font-size:0.68rem;letter-spacing:0.18em;color:var(--gold)">SINCE 1995 • JAMNAGAR</span>
+      </div>
+    </div>
+    <h2 style="font-family:var(--font-display);margin-bottom:6px">એડમિન લોગિન</h2>
+    <p style="font-size:0.86rem;color:var(--ink-light-muted);margin-bottom:20px">પ્રોજેક્ટ્સ, પ્રોડક્ટ્સ અને સોશિયલ ગેલેરી Add / Update / Delete કરવા માટે લોગિન કરો.</p>
+    <form id="login-form" style="display:grid;gap:14px">
+      <div class="field"><label>યુઝરનેમ</label><input id="login-user" value="admin" required></div>
+      <div class="field"><label>પાસવર્ડ</label><input id="login-pass" type="password" placeholder="પાસવર્ડ લખો" required></div>
+      <button class="btn-pill" type="submit" style="justify-content:center">લોગિન કરો →</button>
+      <p id="login-err" style="color:#f78da7;font-size:0.88rem"></p>
+    </form>
+  </div>
+
+  <div id="dash-view" class="admin-wrap" style="display:none">
+    <div class="admin-top">
+      <div style="display:flex;align-items:center;gap:16px">
+        <img src="/assets/brand/rameshwar-logo.png" alt="શ્રી રામેશ્વર કૃપા" style="height:52px;background:#fff;padding:2px;border-radius:10px;border:1.5px solid var(--gold)">
+        <div>
+          <h1 style="font-family:var(--font-display);font-size:1.4rem">ડાયનેમિક એડમિન પેનલ</h1>
+          <span style="font-size:0.82rem;color:var(--gold)">1 Domain • 1 Setup (SQLite Live)</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="/" target="_blank" class="btn-pill btn-pill--outline">વેબસાઇટ જુઓ ↗</a>
+        <button onclick="logout()" class="btn-pill" style="background:#8f1d2c;color:#fff;border-color:#8f1d2c">લોગઆઉટ</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn is-active" onclick="switchTab('projects', this)">પ્રોજેક્ટ્સ (Projects)</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">પ્રોડક્ટ્સ (Stone & Marble)</button>
+      <button class="tab-btn" onclick="switchTab('social', this)">સામાજિક સેવા (Social)</button>
+      <button class="tab-btn" onclick="switchTab('reviews', this)">ગ્રાહક પ્રતિભાવ (Reviews)</button>
+      <button class="tab-btn" onclick="switchTab('faqs', this)">સવાલ-જવાબ (FAQs)</button>
+      <button class="tab-btn" onclick="switchTab('inquiries', this)">ઇન્ક્વાયરી (Inquiries)</button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">સેટિંગ્સ (Hero & ચક્ર ફોટો)</button>
+    </div>
+
+    <div id="tab-content"></div>
+  </div>
+
+  <script>
+    let TOKEN = localStorage.getItem('rk_admin_token') || '';
+    let CURRENT_TAB = 'projects';
+    let EDIT_ID = null;
+    let GALLERY_LIST = [];
+
+    if (TOKEN) showDash();
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('login-user').value,
+          password: document.getElementById('login-pass').value
+        })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        TOKEN = data.token;
+        localStorage.setItem('rk_admin_token', TOKEN);
+        showDash();
+      } else {
+        document.getElementById('login-err').textContent = data.error;
+      }
+    });
+
+    function showDash() {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dash-view').style.display = 'block';
+      renderTab('projects');
+    }
+
+    function logout() {
+      localStorage.removeItem('rk_admin_token');
+      location.reload();
+    }
+
+    function switchTab(tab, btn) {
+      CURRENT_TAB = tab;
+      EDIT_ID = null;
+      GALLERY_LIST = [];
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderTab(tab);
+    }
+
+    function renderGalleryManager() {
+      const box = document.getElementById('gallery-preview-box');
+      if (!box) return;
+      if (!GALLERY_LIST.length) {
+        box.innerHTML = '<small style="opacity:0.6">ગેલેરીમાં હજુ કોઈ ફોટા નથી.</small>';
+        return;
+      }
+      box.innerHTML = GALLERY_LIST.map((url, idx) => `
+        <div style="position:relative;display:inline-block;margin:6px 8px 0 0;border:2px solid ${idx === 0 ? 'var(--gold)' : 'rgba(255,255,255,0.2)'};border-radius:8px;overflow:hidden">
+          <img src="${url}" style="width:82px;height:62px;object-fit:cover;display:block">
+          <div style="display:flex;background:#000">
+            <button type="button" title="મેઇન ફોટો બનાવો" onclick="setMainGallery(${idx})" style="flex:1;background:none;border:none;color:var(--gold);cursor:pointer;font-size:0.75rem;padding:2px">★</button>
+            <button type="button" title="ફોટો દૂર કરો" onclick="removeGalleryImg(${idx})" style="flex:1;background:none;border:none;color:#f78da7;cursor:pointer;font-size:0.75rem;padding:2px">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setMainGallery(idx) {
+      const [picked] = GALLERY_LIST.splice(idx, 1);
+      GALLERY_LIST.unshift(picked);
+      setMediaPreview('img-url', picked);
+      renderGalleryManager();
+    }
+
+    function removeGalleryImg(idx) {
+      GALLERY_LIST.splice(idx, 1);
+      if (GALLERY_LIST.length) setMediaPreview('img-url', GALLERY_LIST[0]);
+      renderGalleryManager();
+    }
+
+    async function uploadMultiImages(fileInput, folder) {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) return;
+      const fd = new FormData();
+      files.forEach(f => fd.append('images', f));
+      const res = await fetch(`/api/upload-multiple?folder=${folder}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TOKEN}` },
+        body: fd
+      });
+      const data = await res.json();
+      if (res.ok && data.urls) {
+        GALLERY_LIST.push(...data.urls);
+        const mainInput = document.getElementById('img-url');
+        if (mainInput && !mainInput.value) mainInput.value = GALLERY_LIST[0];
+        renderGalleryManager();
+        fileInput.value = '';
+      } else {
+        alert(data.error || 'ફોટા અપલોડ નિષ્ફળ');
+      }
+    }
+
+    function mediaPickerHTML(id, name, label, value, folder) {
+      const val = value || '';
+      return `
+        <div class="field">
+          <label>${label}</label>
+          <input type="hidden" id="${id}" name="${name}" value="${val}">
+          <div style="display:flex;align-items:center;gap:12px;background:#0b0b0c;border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 10px">
+            <img id="${id}-prev" src="${val}" style="width:68px;height:52px;object-fit:cover;border-radius:6px;background:#1a1d24;display:${val ? 'block' : 'none'}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <label style="margin:0;padding:6px 12px;border-radius:6px;background:var(--gold);color:#111;font-size:0.8rem;font-weight:700;cursor:pointer">
+                ફોટો અપલોડ
+                <input type="file" accept="image/*" style="display:none" onchange="uploadImage(this,'${folder}','${id}')">
+              </label>
+              <button type="button" id="${id}-del" onclick="clearMedia('${id}')" style="padding:6px 10px;border-radius:6px;background:#8f1d2c;color:#fff;border:none;font-size:0.78rem;font-weight:600;cursor:pointer;display:${val ? 'inline-block' : 'none'}">✕ Delete</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMediaPreview(id, url) {
+      const inp = document.getElementById(id);
+      const prev = document.getElementById(`${id}-prev`);
+      const del = document.getElementById(`${id}-del`);
+      if (inp) inp.value = url || '';
+      if (prev) { prev.src = url || ''; prev.style.display = url ? 'block' : 'none'; }
+      if (del) del.style.display = url ? 'inline-block' : 'none';
+    }
+
+    function clearMedia(id) {
+      setMediaPreview(id, '');
+    }
+
+    async function uploadImage(fileInput, folder, targetUrlInputId) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('image', file);
+      const res = await fetch(`/api/upload?folder=${folder}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TOKEN}` },
+        body: fd
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setMediaPreview(targetUrlInputId, data.url);
+      } else {
+        alert(data.error || 'ફોટો અપલોડ નિષ્ફળ');
+      }
+    }
+
+    async function apiReq(url, method = 'GET', body = null) {
+      const opts = { method, headers: { Authorization: `Bearer ${TOKEN}` } };
+      if (body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      if (res.status === 401) { logout(); return null; }
+      return res.json();
+    }
+
+    async function renderTab(tab) {
+      const root = document.getElementById('tab-content');
+      if (tab === 'settings') {
+        const s = await apiReq('/api/settings');
+        if (!s) return;
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">હોમપેજ બેકગ્રાઉન્ડ અને ચક્ર ફોટો સેટિંગ્સ</h3>
+            <form id="settings-form" class="form-grid">
+              ${mediaPickerHTML('set-compass', 'compass_image', 'ચક્ર (Compass) ની વચ્ચેનો ફોટો', s.compass_image || '', 'office')}
+              ${mediaPickerHTML('set-hero', 'hero_image', 'હીરો (1995) બેકગ્રાઉન્ડ બિલ્ડિંગ ફોટો', s.hero_image || '', 'office')}
+              <div style="grid-column:1/-1"><button class="btn-pill" type="submit">સેટિંગ્સ સાચવો →</button></div>
+            </form>
+          </div>`;
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await apiReq('/api/settings', 'PUT', Object.fromEntries(new FormData(e.target).entries()));
+          alert('સેટિંગ્સ સફળતાપૂર્વક સાચવાઈ ગઈ!');
+        });
+        return;
+      }
+      const items = await apiReq(`/api/${tab}`);
+      if (!items) return;
+
+      if (tab === 'projects') {
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">${EDIT_ID ? 'પ્રોજેક્ટ અપડેટ કરો' : '+ નવો પ્રોજેક્ટ ઉમેરો'}</h3>
+            <form id="crud-form" class="form-grid">
+              <div class="field"><label>પ્રોજેક્ટનું નામ (ગુજરાતી) *</label><input name="title" required></div>
+              <div class="field"><label>અંગ્રેજી નામ (URL માટે)</label><input name="title_en"></div>
+              <div class="field"><label>કેટેગરી</label>
+                <select name="category"><option>રહેણાંક</option><option>કોમર્શિયલ</option><option>ઇન્ડસ્ટ્રિયલ</option></select>
+              </div>
+              <div class="field"><label>સ્ટેટસ</label><input name="status" value="બુકિંગ ચાલુ"></div>
+              <div class="field"><label>લોકેશન *</label><input name="location" required></div>
+              <div class="field"><label>કિંમત / ઓફર</label><input name="price_label"></div>
+              <div class="field"><label>સાઇઝ / માપ</label><input name="area_label"></div>
+              ${mediaPickerHTML('img-url', 'image', 'મેઇન ફોટો', '/uploads/projects/rameshwar-plaza-2.jpg', 'projects')}
+              ${mediaPickerHTML('thumb-url', 'thumbnail', 'થમ્બનેલ ફોટો (કાર્ડ માટે)', '', 'projects')}
+              <div class="field"><label>ગેલેરીમાં એકસાથે વધુ ફોટા ઉમેરો</label><input type="file" accept="image/*" multiple onchange="uploadMultiImages(this,'projects')"></div>
+              <div class="field" style="grid-column:1/-1"><label>પ્રોજેક્ટ ગેલેરી (★ = મેઇન, ✕ = ડિલીટ)</label><div id="gallery-preview-box"></div></div>
+              <div class="field" style="grid-column:1/-1"><label>વર્ણન</label><textarea name="description" rows="2"></textarea></div>
+              <div style="grid-column:1/-1;display:flex;gap:10px">
+                <button class="btn-pill" type="submit">${EDIT_ID ? 'અપડેટ સાચવો' : 'નવો પ્રોજેક્ટ ઉમેરો'}</button>
+                ${EDIT_ID ? '<button class="btn-pill btn-pill--outline" type="button" onclick="EDIT_ID=null;renderTab(\'projects\')">રદ કરો</button>' : ''}
+              </div>
+            </form>
+          </div>
+          <div class="panel table-wrap">
+            <table><thead><tr><th>ફોટો</th><th>નામ</th><th>કેટેગરી</th><th>લોકેશન</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(p => `
+              <tr>
+                <td><img class="thumb" src="${p.image}"></td>
+                <td><strong>${p.title}</strong><br><small style="opacity:0.7">${p.status}</small></td>
+                <td>${p.category}</td>
+                <td>${p.location}</td>
+                <td style="display:flex;gap:8px">
+                  <button class="btn-sm btn-edit" onclick='editItem("projects", ${JSON.stringify(p).replace(/'/g, "&apos;")})'>Edit</button>
+                  <button class="btn-sm btn-del" onclick="deleteItem('projects', ${p.id})">Delete</button>
+                </td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (tab === 'products') {
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">${EDIT_ID ? 'પ્રોડક્ટ અપડેટ કરો' : '+ નવી સ્ટોન/મારબલ પ્રોડક્ટ ઉમેરો'}</h3>
+            <form id="crud-form" class="form-grid">
+              <div class="field"><label>પ્રોડક્ટનું નામ *</label><input name="name" required></div>
+              <div class="field"><label>કેટેગરી</label>
+                <select name="category"><option>કોટા સ્ટોન</option><option>મારબલ</option><option>ગ્રેનાઈટ</option></select>
+              </div>
+              <div class="field"><label>સાઇઝ / જાડાઈ</label><input name="size_thickness"></div>
+              <div class="field"><label>ફિનિશ</label><input name="finish" value="મિરર પોલિશ"></div>
+              <div class="field"><label>ભાવ લેબલ</label><input name="price_label" value="હોલસેલ ભાવે ઉપલબ્ધ"></div>
+              ${mediaPickerHTML('img-url', 'image', 'મેઇન ફોટો', '/uploads/products/kota-stone.jpg', 'products')}
+              ${mediaPickerHTML('thumb-url', 'thumbnail', 'થમ્બનેલ ફોટો (કાર્ડ માટે)', '', 'products')}
+              <div class="field"><label>પ્રોડક્ટ ગેલેરી (એકસાથે વધુ ફોટા)</label><input type="file" accept="image/*" multiple onchange="uploadMultiImages(this,'products')"></div>
+              <div class="field" style="grid-column:1/-1"><label>પ્રોડક્ટ ગેલેરી (★ = મેઇન, ✕ = ડિલીટ)</label><div id="gallery-preview-box"></div></div>
+              <div class="field" style="grid-column:1/-1"><label>વર્ણન</label><textarea name="description" rows="2"></textarea></div>
+              <div style="grid-column:1/-1"><button class="btn-pill" type="submit">${EDIT_ID ? 'અપડેટ સાચવો' : 'પ્રોડક્ટ ઉમેરો'}</button></div>
+            </form>
+          </div>
+          <div class="panel table-wrap">
+            <table><thead><tr><th>ફોટો</th><th>નામ</th><th>કેટેગરી</th><th>સાઇઝ</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(pr => `
+              <tr>
+                <td><img class="thumb" src="${pr.image}"></td>
+                <td><strong>${pr.name}</strong></td>
+                <td>${pr.category}</td>
+                <td>${pr.size_thickness}</td>
+                <td style="display:flex;gap:8px">
+                  <button class="btn-sm btn-edit" onclick='editItem("products", ${JSON.stringify(pr).replace(/'/g, "&apos;")})'>Edit</button>
+                  <button class="btn-sm btn-del" onclick="deleteItem('products', ${pr.id})">Delete</button>
+                </td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (tab === 'social') {
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">+ નવો સામાજિક સેવા ફોટો ઉમેરો</h3>
+            <form id="crud-form" class="form-grid">
+              <div class="field"><label>કાર્યક્રમનું શીર્ષક *</label><input name="title" required></div>
+              <div class="field"><label>તારીખ / વર્ષ</label><input name="event_date" value="2026"></div>
+              <div class="field"><label>સ્થળ</label><input name="location" value="જામનગર"></div>
+              ${mediaPickerHTML('img-url', 'image', 'મેઇન ફોટો', '/uploads/social/social-1.jpg', 'social')}
+              ${mediaPickerHTML('thumb-url', 'thumbnail', 'થમ્બનેલ ફોટો (કાર્ડ માટે)', '', 'social')}
+              <div style="grid-column:1/-1"><button class="btn-pill" type="submit">${EDIT_ID ? 'અપડેટ સાચવો' : 'ઉમેરો'}</button></div>
+            </form>
+          </div>
+          <div class="panel table-wrap">
+            <table><thead><tr><th>ફોટો</th><th>શીર્ષક</th><th>સ્થળ</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(s => `
+              <tr>
+                <td><img class="thumb" src="${s.image}"></td>
+                <td>${s.title}</td>
+                <td>${s.location}</td>
+                <td style="display:flex;gap:8px">
+                  <button class="btn-sm btn-edit" onclick='editItem("social", ${JSON.stringify(s).replace(/'/g, "&apos;")})'>Edit</button>
+                  <button class="btn-sm btn-del" onclick="deleteItem('social', ${s.id})">Delete</button>
+                </td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (tab === 'reviews') {
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">+ નવો ગ્રાહક પ્રતિભાવ ઉમેરો</h3>
+            <form id="crud-form" class="form-grid">
+              <div class="field"><label>ગ્રાહકનું નામ *</label><input name="author_name" required></div>
+              <div class="field"><label>વિસ્તાર / પ્રોજેક્ટ</label><input name="role_or_location" value="જામનગર"></div>
+              <div class="field"><label>રેટિંગ (1-5)</label><input name="rating" type="number" min="1" max="5" value="5"></div>
+              <div class="field" style="grid-column:1/-1"><label>પ્રતિભાવ *</label><textarea name="quote" rows="2" required></textarea></div>
+              <div style="grid-column:1/-1"><button class="btn-pill" type="submit">સાચવો</button></div>
+            </form>
+          </div>
+          <div class="panel table-wrap">
+            <table><thead><tr><th>નામ</th><th>વિસ્તાર</th><th>પ્રતિભાવ</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(r => `
+              <tr>
+                <td><strong>${r.author_name}</strong></td><td>${r.role_or_location}</td><td>${r.quote}</td>
+                <td style="display:flex;gap:8px">
+                  <button class="btn-sm btn-edit" onclick='editItem("reviews", ${JSON.stringify(r).replace(/'/g, "&apos;")})'>Edit</button>
+                  <button class="btn-sm btn-del" onclick="deleteItem('reviews', ${r.id})">Delete</button>
+                </td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (tab === 'faqs') {
+        root.innerHTML = `
+          <div class="panel">
+            <h3 style="margin-bottom:14px;color:var(--gold)">+ નવો સવાલ-જવાબ (FAQ) ઉમેરો</h3>
+            <form id="crud-form" class="form-grid">
+              <div class="field" style="grid-column:1/-1"><label>સવાલ *</label><input name="question" required></div>
+              <div class="field" style="grid-column:1/-1"><label>જવાબ *</label><textarea name="answer" rows="2" required></textarea></div>
+              <div style="grid-column:1/-1"><button class="btn-pill" type="submit">સાચવો</button></div>
+            </form>
+          </div>
+          <div class="panel table-wrap">
+            <table><thead><tr><th>સવાલ</th><th>જવાબ</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(f => `
+              <tr>
+                <td><strong>${f.question}</strong></td><td>${f.answer}</td>
+                <td style="display:flex;gap:8px">
+                  <button class="btn-sm btn-edit" onclick='editItem("faqs", ${JSON.stringify(f).replace(/'/g, "&apos;")})'>Edit</button>
+                  <button class="btn-sm btn-del" onclick="deleteItem('faqs', ${f.id})">Delete</button>
+                </td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (tab === 'inquiries') {
+        root.innerHTML = `
+          <div class="panel table-wrap">
+            <h3 style="margin-bottom:14px;color:var(--gold)">આવેલી પૂછપરછ અને સાઇટ વિઝિટ બુકિંગ</h3>
+            <table><thead><tr><th>પ્રકાર</th><th>નામ</th><th>ફોન</th><th>વિષય / પ્રોજેક્ટ</th><th>સંદેશ</th><th>એક્શન</th></tr></thead>
+            <tbody>${items.map(q => `
+              <tr>
+                <td>${q.type}</td><td><strong>${q.name}</strong></td><td>${q.phone}</td>
+                <td>${q.project_or_subject}</td><td>${q.message}</td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('inquiries', ${q.id})">Delete</button></td>
+              </tr>`).join('')}</tbody></table>
+          </div>`;
+        return;
+      }
+
+      const form = document.getElementById('crud-form');
+      if (form) {
+        if (tab === 'projects' || tab === 'products') renderGalleryManager();
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = Object.fromEntries(new FormData(form).entries());
+          payload.in_stock = 1;
+          payload.is_featured = 1;
+          if (tab === 'projects' || tab === 'products') {
+            if (!GALLERY_LIST.length && payload.image) GALLERY_LIST = [payload.image];
+            payload.gallery = GALLERY_LIST;
+          }
+          const url = EDIT_ID ? `/api/${tab}/${EDIT_ID}` : `/api/${tab}`;
+          const method = EDIT_ID ? 'PUT' : 'POST';
+          await apiReq(url, method, payload);
+          EDIT_ID = null;
+          GALLERY_LIST = [];
+          renderTab(tab);
+        });
+      }
+    }
+
+    function editItem(tab, obj) {
+      EDIT_ID = obj.id;
+      GALLERY_LIST = Array.isArray(obj.gallery) ? [...obj.gallery] : (obj.image ? [obj.image] : []);
+      renderTab(tab).then(() => {
+        const form = document.getElementById('crud-form');
+        if (!form) return;
+        for (const [k, v] of Object.entries(obj)) {
+          if (form.elements[k]) form.elements[k].value = v ?? '';
+        }
+        setMediaPreview('img-url', obj.image || '');
+        setMediaPreview('thumb-url', obj.thumbnail || '');
+        renderGalleryManager();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    async function deleteItem(tab, id) {
+      if (!confirm('શું તમે ખરેખર આ રેકોર્ડ ડિલીટ કરવા માંગો છો?')) return;
+      await apiReq(`/api/${tab}/${id}`, 'DELETE');
+      renderTab(tab);
+    }
+
+    // Drag & Drop Reordering for Table Rows
+    function enableDragSort(tab) {
+      const tbody = document.querySelector('#tab-content tbody');
+      if (!tbody || tab === 'inquiries' || tab === 'settings') return;
+      let dragRow = null;
+      Array.from(tbody.querySelectorAll('tr')).forEach((row, idx) => {
+        row.setAttribute('draggable', 'true');
+        row.style.cursor = 'grab';
+        const idMatch = (row.innerHTML.match(/deleteItem\([^,]+,\s*(\d+)\)/) || [])[1];
+        if (idMatch) row.dataset.id = idMatch;
+        row.addEventListener('dragstart', () => { dragRow = row; row.style.opacity = '0.45'; });
+        row.addEventListener('dragend', async () => {
+          row.style.opacity = '1';
+          const ids = Array.from(tbody.querySelectorAll('tr')).map(r => Number(r.dataset.id)).filter(Boolean);
+          if (ids.length) await apiReq(`/api/${tab}/reorder`, 'POST', { ids });
+        });
+        row.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (!dragRow || dragRow === row) return;
+          const rect = row.getBoundingClientRect();
+          const after = (e.clientY - rect.top) > rect.height / 2;
+          tbody.insertBefore(dragRow, after ? row.nextSibling : row);
+        });
+      });
+    }
+
+    const _origRenderTab = renderTab;
+    renderTab = async function (tab) {
+      await _origRenderTab(tab);
+      enableDragSort(tab);
+    };
+  </script>
+</body>
+</html>

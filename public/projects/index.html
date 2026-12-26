@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>અમારા પ્રોજેક્ટ્સ — શ્રી રામેશ્વર કૃપા, જામનગર</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <section class="sec-pad on-dark" style="padding-top:130px;padding-bottom:56px">
+    <div class="container">
+      <span class="eyebrow">૧૯૯૫ થી જામનગરમાં નિર્માણ</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.1rem,4.2vw,3.4rem);margin-top:12px">અમારા તમામ પ્રોજેક્ટ્સ</h1>
+      <p style="color:var(--ink-light-muted);max-width:680px;margin-top:12px">
+        રહેણાંક બંગ્લોઝ, કોમર્શિયલ શોરૂમ-દુકાનો અને ઇન્ડસ્ટ્રિયલ પ્લોટ-શેડની સંપૂર્ણ વિગત.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-pad ab-paper">
+    <div class="container">
+      <div class="filter-bar" id="proj-archive-filters">
+        <button class="filter-btn is-active" data-filter="all" type="button">બધા પ્રોજેક્ટ્સ</button>
+        <button class="filter-btn" data-filter="રહેણાંક" type="button">રહેણાંક</button>
+        <button class="filter-btn" data-filter="કોમર્શિયલ" type="button">કોમર્શિયલ</button>
+        <button class="filter-btn" data-filter="ઇન્ડસ્ટ્રિયલ" type="button">ઇન્ડસ્ટ્રિયલ</button>
+      </div>
+      <div class="cards-grid" id="proj-archive-grid"></div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('proj-archive-grid');
+      const res = await fetch('/api/projects');
+      const projects = await res.json();
+      grid.innerHTML = projects.map(window.RKUI.renderProjectCard).join('');
+      window.RKUI.initCategoryFilter('#proj-archive-filters', '#proj-archive-grid .project-card');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>કોટા સ્ટોન, મારબલ & ગ્રેનાઈટ — શ્રી રામેશ્વર કૃપા</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <section class="sec-pad on-dark" style="padding-top:130px;padding-bottom:56px">
+    <div class="container">
+      <span class="eyebrow">૧૯૯૫ થી સ્ટોન & મારબલ ડિવિઝન</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.1rem,4.2vw,3.4rem);margin-top:12px">કોટા સ્ટોન, મારબલ અને ગ્રેનાઈટ</h1>
+      <p style="color:var(--ink-light-muted);max-width:720px;margin-top:12px">
+        હોલસેલ અને રિટેલ ભાવે ઉપલબ્ધ. સીધો સંપર્ક: ભરતભાઈ રાઠોડ (+91 87807 56946) • સંજયભાઈ ધારવિયા (+91 87807 53129)
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-pad on-dark" style="padding-top:0">
+    <div class="container">
+      <div class="filter-bar" id="prod-filters">
+        <button class="filter-btn is-active" data-filter="all" type="button">બધી પ્રોડક્ટ્સ</button>
+        <button class="filter-btn" data-filter="કોટા સ્ટોન" type="button">કોટા સ્ટોન</button>
+        <button class="filter-btn" data-filter="મારબલ" type="button">મારબલ</button>
+        <button class="filter-btn" data-filter="ગ્રેનાઈટ" type="button">ગ્રેનાઈટ</button>
+      </div>
+      <div class="cards-grid" id="prod-archive-grid"></div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('prod-archive-grid');
+      const res = await fetch('/api/products');
+      const products = await res.json();
+      grid.innerHTML = products.map(window.RKUI.renderProductCard).join('');
+      window.RKUI.initCategoryFilter('#prod-filters', '#prod-archive-grid .project-card');
+    });
+  </script>
+</body>
+</html>

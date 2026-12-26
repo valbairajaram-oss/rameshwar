@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>સામાજિક સેવા અને સમુદાય — શ્રી રામેશ્વર કૃપા</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <section class="sec-pad on-dark" style="padding-top:130px;padding-bottom:56px">
+    <div class="container">
+      <span class="eyebrow">સામાજિક ઉત્તરદાયિત્વ • જામનગર</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.1rem,4.2vw,3.4rem);margin-top:12px">શ્રી રામેશ્વર કૃપા — સામાજિક સેવા અને સમુદાય</h1>
+      <p style="color:var(--ink-light-muted);max-width:740px;margin-top:12px">
+        શ્રી સમસ્ત સતવારા સમાજ, જામનગર અને સામાજિક સેવાકીય પ્રવૃત્તિઓ, સન્માન સમારોહ તથા સાંસ્કૃતિક કાર્યક્રમોની યાદગાર તસ્વીરો.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-pad ab-paper">
+    <div class="container">
+      <div class="social-mosaic" id="social-full-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox Slider Modal -->
+  <div id="social-lightbox" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.93);align-items:center;justify-content:center;padding:24px">
+    <button onclick="closeLb()" style="position:absolute;top:24px;right:24px;background:#fff;color:#111;border:none;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;z-index:3">બંધ કરો ✕</button>
+    <button onclick="stepLb(-1)" aria-label="Previous" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:1.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3">‹</button>
+    <div style="max-width:920px;text-align:center">
+      <img id="lb-img" src="" alt="" style="max-height:76vh;max-width:82vw;object-fit:contain;border-radius:14px;margin:0 auto">
+      <p id="lb-cap" style="color:#fff;margin-top:14px;font-size:1.05rem"></p>
+      <p id="lb-count" style="color:var(--gold);margin-top:4px;font-size:0.85rem"></p>
+    </div>
+    <button onclick="stepLb(1)" aria-label="Next" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:1.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3">›</button>
+  </div>
+
+  <script>
+    let SOCIAL_ITEMS = [];
+    let LB_IDX = 0;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('social-full-grid');
+      const res = await fetch('/api/social');
+      SOCIAL_ITEMS = await res.json();
+      grid.innerHTML = SOCIAL_ITEMS.map((s, idx) => `
+        <div class="social-tile" style="cursor:pointer" onclick="openLb(${idx})">
+          <img src="${s.thumbnail || s.image}" alt="${s.title}" loading="lazy">
+          <div class="social-tile__cap">
+            <strong>${s.title}</strong>
+            <div style="font-size:0.78rem;opacity:0.7;margin-top:4px">📍 ${s.location} • ${s.event_date}</div>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    function renderLb() {
+      const item = SOCIAL_ITEMS[LB_IDX];
+      if (!item) return;
+      document.getElementById('lb-img').src = item.image;
+      document.getElementById('lb-cap').textContent = item.title;
+      document.getElementById('lb-count').textContent = `${LB_IDX + 1} / ${SOCIAL_ITEMS.length}`;
+    }
+
+    function openLb(idx) {
+      LB_IDX = idx;
+      renderLb();
+      document.getElementById('social-lightbox').style.display = 'flex';
+    }
+
+    function closeLb() {
+      document.getElementById('social-lightbox').style.display = 'none';
+    }
+
+    function stepLb(dir) {
+      if (!SOCIAL_ITEMS.length) return;
+      LB_IDX = (LB_IDX + dir + SOCIAL_ITEMS.length) % SOCIAL_ITEMS.length;
+      renderLb();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('social-lightbox');
+      if (lb.style.display !== 'flex') return;
+      if (e.key === 'ArrowRight') stepLb(1);
+      if (e.key === 'ArrowLeft') stepLb(-1);
+      if (e.key === 'Escape') closeLb();
+    });
+  </script>
+</body>
+</html>
