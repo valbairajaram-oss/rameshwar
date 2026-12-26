@@ -3,12 +3,21 @@ const path = require('path');
 const fs = require('fs');
 const bcrypt = require('bcryptjs');
 
-const dataDir = path.join(__dirname, '..', '..', 'data');
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
+const bundledDb = path.join(__dirname, '..', '..', 'data', 'rameshwar.db');
+let dbFilePath = bundledDb;
+
+if (process.env.VERCEL) {
+  const tmpDb = '/tmp/rameshwar.db';
+  if (!fs.existsSync(tmpDb) && fs.existsSync(bundledDb)) {
+    fs.copyFileSync(bundledDb, tmpDb);
+  }
+  dbFilePath = tmpDb;
+} else {
+  const dataDir = path.dirname(bundledDb);
+  if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 }
 
-const db = new DatabaseSync(path.join(dataDir, 'rameshwar.db'));
+const db = new DatabaseSync(dbFilePath);
 
 function initDatabase() {
   db.exec(`
