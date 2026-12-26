@@ -42,7 +42,7 @@
               </div>
             </div>`;
         }).join('');
-        const galleryHtml = (p.gallery || [p.image]).map(img => `<div style="background:#0f0f11;border-radius:16px;padding:8px"><img src="${img}" alt="${p.title}" style="width:100%;max-height:460px;object-fit:contain;border-radius:12px;margin:0 auto"></div>`).join('');
+        const galleryHtml = (p.gallery || [p.image]).map(img => `<div style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,0.08);border:1px solid rgba(94,18,32,0.12)"><img src="${img}" alt="${p.title}" style="width:100%;height:340px;object-fit:contain;background:#ffffff;display:block"></div>`).join('');
 
         root.innerHTML = `
           <section class="sec-pad on-dark" style="padding-top:32px">
@@ -63,8 +63,8 @@
                   <a href="https://wa.me/919099214443?text=${encodeURIComponent(window.RKUI ? '' : '')}" id="proj-wa-btn" target="_blank" rel="noopener" class="btn-pill" style="background:#1fa855;color:#fff;border-color:#1fa855">${WA_ICON} WhatsApp પર માહિતી મેળવો</a>
                 </div>
               </div>
-              <div style="background:#0f0f11;border-radius:20px;padding:10px;border:1px solid rgba(212,168,83,0.3)">
-                <img src="${p.image}" alt="${p.title}" style="width:100%;max-height:600px;object-fit:contain;border-radius:14px;margin:0 auto">
+              <div style="background:#ffffff;border-radius:20px;overflow:hidden;border:2px solid rgba(200,160,75,0.45);box-shadow:0 20px 50px rgba(0,0,0,0.35)">
+                <img src="${p.image}" alt="${p.title}" style="width:100%;max-height:580px;object-fit:contain;display:block;margin:0 auto">
               </div>
             </div>
           </section>

@@ -147,7 +147,7 @@ function seedInitialData() {
           { name: 'દેવરાજભાઈ ડાભી', phone: '97231 20016' }
         ]),
         '/uploads/projects/rameshwar-plaza-2.jpg',
-        JSON.stringify(['/uploads/projects/rameshwar-plaza-2.jpg', '/uploads/projects/rameshwar-plaza-2-flyer.jpg']),
+        JSON.stringify(['/uploads/projects/rameshwar-plaza-2.jpg', '/uploads/projects/rameshwar-plaza-2-flyer.jpg', '/uploads/projects/rameshwar-plaza-2-interior.jpg']),
         1, 1
       ],
       [
@@ -241,7 +241,7 @@ function seedInitialData() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const products = [
-      ['પ્રિમિયમ કોટા સ્ટોન', 'Premium Kota Stone', 'કોટા સ્ટોન', '22x22 / 24x24 ઇંચ (25mm–30mm)', 'રફ અને મિરર પોલિશ', 'હોલસેલ ભાવે ઉપલબ્ધ', 'ઘર, ફેક્ટરી, ગોડાઉન અને પાર્કિંગ માટે મજબૂત અને ટકાઉ ઓરિજિનલ કોટા સ્ટોન.', '/uploads/products/kota-stone.jpg', JSON.stringify(['/uploads/products/kota-stone.jpg']), 1, 1],
+      ['પ્રિમિયમ કોટા સ્ટોન', 'Premium Kota Stone', 'કોટા સ્ટોન', '22x22 / 24x24 ઇંચ (25mm–30mm)', 'રફ અને મિરર પોલિશ', 'હોલસેલ ભાવે ઉપલબ્ધ', 'ઘર, ફેક્ટરી, ગોડાઉન અને પાર્કિંગ માટે મજબૂત અને ટકાઉ ઓરિજિનલ કોટા સ્ટોન.', '/uploads/products/kota-stone.jpg', JSON.stringify(['/uploads/products/kota-stone.jpg', '/uploads/products/kota-stone-flooring.jpg', '/uploads/products/kota-stone-closeup.jpg']), 1, 1],
       ['મકરાણા વ્હાઇટ મારબલ', 'Makrana White Marble', 'મારબલ', 'કસ્ટમ સ્લેબ સાઇઝ (18mm)', 'હાઇ-ગ્લોસ પોલિશ', 'ફેક્ટરી રેટથી ઉપલબ્ધ', 'મંદિર, બંગ્લોઝ અને લક્ઝરી ફ્લોરિંગ માટે ઉત્તમ ગુણવત્તાનો વ્હાઇટ મારબલ.', '/uploads/products/makrana-marble.jpg', JSON.stringify(['/uploads/products/makrana-marble.jpg']), 1, 2],
       ['બ્લેક ગેલેક્સી ગ્રેનાઈટ', 'Black Galaxy Granite', 'ગ્રેનાઈટ', '18mm – 20mm સ્લેબ', 'મિરર પોલિશ', 'પૂછપરછ માટે કોલ કરો', 'કિચન પ્લેટફોર્મ, સ્ટેરકેસ અને શોરૂમ ફ્લોરિંગ માટે પ્રીમિયમ બ્લેક ગ્રેનાઈટ.', '/uploads/products/black-galaxy-granite.jpg', JSON.stringify(['/uploads/products/black-galaxy-granite.jpg']), 1, 3],
       ['સાઉથ રેડ અને લેધર ગ્રેનાઈટ', 'South Red & Leather Granite', 'ગ્રેનાઈટ', '18mm સ્લેબ', 'લેધર / ફ્લેમ્ડ / પોલિશ', 'હોલસેલ અને રિટેલ', 'એલિવેશન, પાર્કિંગ અને કોમર્શિયલ બિલ્ડિંગ માટે આકર્ષક ગ્રેનાઈટ વેરાયટી.', '/uploads/products/red-leather-granite.jpg', JSON.stringify(['/uploads/products/red-leather-granite.jpg']), 1, 4]
