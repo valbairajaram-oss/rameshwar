@@ -209,16 +209,17 @@ function initCompassStory() {
     });
   });
 
-  // Scroll-scrubbed rotation + chapter sync via GSAP ScrollTrigger
+  // Scroll-scrubbed rotation + chapter sync via GSAP ScrollTrigger (pin on desktop only so mobile never shows blank spacer)
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const storySection = document.querySelector('[data-scene="story"]');
+    const isDesktop = window.innerWidth > 900;
     if (storySection) {
       storyTrigger = ScrollTrigger.create({
         trigger: storySection,
         start: 'top top',
-        end: '+=160%',
-        pin: true,
+        end: isDesktop ? '+=160%' : 'bottom top',
+        pin: isDesktop,
         scrub: 0.8,
         onUpdate: (self) => {
           const idx = Math.min(STORY_CHAPTERS.length - 1, Math.floor(self.progress * STORY_CHAPTERS.length));
