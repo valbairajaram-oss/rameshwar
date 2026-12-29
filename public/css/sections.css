@@ -302,31 +302,68 @@
 }
 
 /* ==================== ABOUT / OFFICE & LEADERSHIP (#about) ==================== */
+#about {
+  scroll-margin-top: 90px;
+}
+
 .about-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 44px;
   align-items: center;
+}
+
+.about-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .about-photo-card {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+  background: #fff;
+  border: 1px solid rgba(107, 15, 26, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
 }
 
 .about-photo-card img {
+  display: block;
   width: 100%;
-  height: 440px;
+  height: 270px;
   object-fit: cover;
 }
 
+.about-photo-card--exterior img {
+  object-position: center 22%;
+}
+
+.about-photo-card--team img {
+  object-position: center 28%;
+}
+
+.about-photo-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 12, 12, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
 .about-caption {
-  padding: 14px 20px;
+  padding: 13px 18px;
   background: var(--maroon);
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .team-pills {
@@ -341,6 +378,19 @@
   border-radius: var(--radius-md);
   background: var(--bg-paper-alt);
   border-left: 3px solid var(--maroon);
+}
+
+.team-pill--wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.team-pill--wide .phone-actions {
+  margin-top: 0;
 }
 
 .team-pill strong {
