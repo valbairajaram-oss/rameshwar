@@ -382,15 +382,6 @@
 
 .team-pill--wide {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.team-pill--wide .phone-actions {
-  margin-top: 0;
 }
 
 .team-pill strong {
@@ -400,6 +391,7 @@
 }
 
 .team-pill span {
+  display: block;
   font-size: 0.86rem;
   color: var(--ink-muted);
 }

@@ -328,10 +328,10 @@ function seedInitialData() {
   if (!adminPassSetting || process.env.ADMIN_USER || process.env.ADMIN_PASS) {
     const insertSetting = db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
     if (process.env.ADMIN_USER || !adminPassSetting) {
-      insertSetting.run('admin_username', process.env.ADMIN_USER || 'admin');
+      insertSetting.run('admin_username', process.env.ADMIN_USER || 'srk_ramadmin_95');
     }
     if (process.env.ADMIN_PASS || !adminPassSetting) {
-      const hash = bcrypt.hashSync(process.env.ADMIN_PASS || 'rameshwar1995', 10);
+      const hash = bcrypt.hashSync(process.env.ADMIN_PASS || 'eirk2ppqjX!GYyy*', 10);
       insertSetting.run('admin_password_hash', hash);
     }
   }

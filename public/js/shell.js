@@ -51,7 +51,7 @@
             <a href="/investor/">રોકાણકાર કોર્નર</a>
             <a href="/channel-partners/">ચેનલ પાર્ટનર્સ</a>
             <a href="/career/">કારકિર્દી (Career)</a>
-            <a href="/admin/" style="color:var(--gold)">એડમિન પેનલ (Admin) →</a>
+            <a href="/ramadmin/" style="color:var(--gold)">એડમિન પેનલ (Admin) →</a>
           </div>
         </div>
         <div>
